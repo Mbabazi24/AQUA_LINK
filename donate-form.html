@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - AQUALINK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Donation Form Specific Styles */
+        .donation-header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .donation-header h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .donation-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .donation-form-section {
+            padding: 3rem 0;
+        }
+
+        .donation-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .donation-form-container h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .donation-form-container p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        /* Amount Options */
+        .amount-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .amount-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px;
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 4px;
+            color: #3498db;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .amount-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        .amount-btn.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .amount-btn.custom-amount {
+            background: #f8f9fa;
+            border-color: #666;
+            color: #666;
+        }
+
+        .amount-btn.custom-amount.active {
+            background: #666;
+            color: white;
+            border-color: #666;
+        }
+
+        /* Form Row for side-by-side inputs */
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Donation Type */
+        .donation-type {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .radio-label input[type="radio"] {
+            margin: 0;
+            width: auto;
+        }
+
+        /* Submit Button */
+        .donate-submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .donate-submit-btn:hover {
+            background: linear-gradient(135deg, #219653, #27ae60);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .donate-submit-btn i {
+            margin-right: 0.5rem;
+        }
+
+        /* Security Note */
+        .security-note {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .security-note i {
+            color: #27ae60;
+            margin-right: 0.5rem;
+        }
+
+        /* Impact Stats */
+        .impact-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-item h3 {
+            color: #3498db;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .donation-form-container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            .amount-options {
+                gap: 0.3rem;
+            }
+            
+            .amount-btn {
+                min-width: 60px;
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .donation-type {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .impact-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <img src="media/images_1.png" alt="Aqualink Logo">
+            <div>
+                <a href="Index.html">Home</a>
+                <a href="About us.html">About Us</a>
+                <a href="Contact.html">Contact Us</a>
+                <a href="donations.html">Donations</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="donation-header">
+        <div class="container">
+            <h1>Make a Difference Today</h1>
+            <p>Your donation provides clean water, transforms communities, and saves lives</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Impact Statistics -->
+        <div class="impact-stats">
+            <div class="stat-item">
+                <h3>50M+</h3>
+                <p>People Helped</p>
+            </div>
+            <div class="stat-item">
+                <h3>10K+</h3>
+                <p>Wells Built</p>
+            </div>
+            <div class="stat-item">
+                <h3>25+</h3>
+                <p>Countries</p>
+            </div>
+        </div>
+
+        <!-- Donation Form -->
+        <section class="donation-form-section">
+            <div class="donation-form-container">
+                <h2>Make Your Donation</h2>
+                <p>Join thousands of supporters in the fight for clean water</p>
+                
+                <form class="donation-form" id="donationForm">
+                    <!-- Donation Amount -->
+                    <div class="form-group">
+                        <label>Select Donation Amount</label>
+                        <div class="amount-options">
+                            <button type="button" class="amount-btn" data-amount="25">UGX 12,000</button>
+                            <button type="button" class="amount-btn" data-amount="50">UGX 15,000</button>
+                            <button type="button" class="amount-btn" data-amount="100">UGX 20,000</button>
+                            <button type="button" class="amount-btn" data-amount="250">UGX 25,000</button>
+                            <button type="button" class="amount-btn custom-amount">Other</button>
+                        </div>
+                        <input type="number" id="custom-amount" placeholder="Enter custom amount" style="display: none;">
+                    </div>
+
+                    <!-- Donor Information -->
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+
+                    <!-- Payment Information -->
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry-date">Expiry Date</label>
+                            <input type="date" id="expiry-date" name="expiry-date" placeholder="MM/YY" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cvv">Card Verification Value(CVV)</label>
+                            <input type="text" id="cvv" name="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+
+                    <!-- Donation Type -->
+                    <div class="form-group">
+                        <label>Donation Type</label>
+                        <div class="donation-type">
+                            <label class="radio-label">
+                                <input type="radio" name="donation-type" value="one-time" checked>
+                                One-time Donation
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="donation-type" value="monthly">
+                                Monthly Donation
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="donate-submit-btn">
+                        <i class="fas fa-heart"></i>
+                        COMPLETE DONATION
+                    </button>
+
+                    <p class="security-note">
+                        <i class="fas fa-lock"></i>
+                        Your donation is secure and encrypted
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        
+        <section style="margin-top: 3rem; text-align: center;">
+            <h2>What Your Donation Provides</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin-top: 2rem;">
+                <div style="flex: 1; min-width: 200px; padding: 1rem;">
+                    <i class="fas fa-faucet" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h3>Clean Water</h3>
+                    <p>Provides clean drinking water for families</p>
+                </div>
+                <div style="flex: 1; min-width: 200px; padding: 1rem;">
+                    <i class="fas fa-hand-holding-water" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h3>Sanitation</h3>
+                    <p>Builds proper sanitation facilities</p>
+                </div>
+                <div style="flex: 1; min-width: 200px; padding: 1rem;">
+                    <i class="fas fa-graduation-cap" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h3>Education</h3>
+                    <p>Supports hygiene education programs</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contact Information</h4>
+                <p>Working with others, in a spirit of generosity and mutual respect, we want to help build a world where all people can lead free and dignified lives through access to clean water and sanitation.</p>
+                
+            </div>
+            
+            <div class="footer-section footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="Index.html">Home</a></li>
+                    <li><a href="About us.html">About Us</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="donations.html">Donate</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+
+                <p>Location: Kampala, Uganda</p>
+                <p>Phone: +256 755 964 794</p>
+                <p>Email: aqualink@gmail.com</p>
+
+                <div class="social-icons">
+                    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+             <p>&copy; 2025 AQUALINK. All rights reserved. | Clean Water for All | ICW PROJECT</p>
+        </div>
+    </footer>
+
+</body>
+</html>

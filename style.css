@@ -1,0 +1,407 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: black;
+    background-color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header and Navigation */
+header {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+
+nav img {
+    height: 50px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    margin-left: 1.5rem;
+}
+
+nav a:hover {
+    color: blue;
+}
+
+/* Main content */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    flex: 1;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+h1, h2, h3, h4 {
+    color: black;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+/* Buttons */
+button {
+    background-color: blue;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+    margin: 1.5rem auto;
+}
+
+button:hover {
+    background-color: darkblue;
+}
+
+/* Home page */
+.hero {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.hero video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.hero-content {
+    background-color: rgba(0,0,0,0.6);
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 800px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 2.5rem;
+}
+
+.hero h4 {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.intro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+}
+
+.intro img {
+    flex: 1;
+    min-width: 300px;
+    border-radius: 8px;
+    height: auto;
+}
+
+.intro div {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* About page */
+.mission, .vision, .objectives, .our-history, .activities, .impact {
+    background-color: #f8f8f8;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.objectives img, .impact img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 8px;
+    margin: 1rem auto;
+    display: block;
+}
+
+.activities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+}
+
+.activities img {
+    flex: 1;
+    min-width: 250px;
+    border-radius: 8px;
+}
+
+.activities div {
+    flex: 2;
+    min-width: 250px;
+}
+
+/* Contact page */
+.contact-info {
+    background-color: #f8f8f8;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.contact-info ul {
+    list-style: none;
+    margin-left: 1rem;
+}
+
+.contact-info li {
+    margin-bottom: 0.5rem;
+}
+
+form {
+    background-color: #f8f8f8;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.social-media {
+    background-color: #f8f8f8;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.social-media ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-media a {
+    color: black;
+    text-decoration: none;
+}
+
+.social-media a:hover {
+    color: blue;
+}
+
+/* Donations page */
+.donate-intro {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+a.donate-link {
+    text-decoration: none !important;
+}
+
+.donate {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    background-color: #f8f8f8;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.left, .right {
+    flex: 1;
+    min-width: 300px;
+}
+
+.left img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.right button {
+    background-color: green;
+}
+
+.right button:hover {
+    background-color: darkgreen;
+}
+
+/* Footer styles*/
+footer {
+    background-color: #333;
+    color: white;
+    padding: 2rem 0;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+}
+
+.footer-section h4 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.footer-section p {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: lightblue;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.3rem;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    color: lightblue;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid #555;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #ccc;
+}
+
+/* Responsive design */
+    @media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 1rem;
+        text-align: center;
+    }
+    
+    
+    nav a {
+        margin: 0.5rem;
+        display: inline-block;
+    }
+    
+    .container {
+        padding: 1rem;
+    }
+    
+    .hero {
+        height: 300px;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    
+    .intro, .activities, .donate {
+        flex-direction: column;
+    }
+}
+
